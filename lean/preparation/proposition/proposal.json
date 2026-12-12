@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite nonempty simple graph on $n$ vertices with minimum degree $\\delta\\ge 2$.",
+      "id": "finite_simple_graph_minimum_degree",
+      "lean_fragment": "  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    0 < n → 2 ≤ G.minDegree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $G$ is not isomorphic to the cycle graph $C_n$.",
+      "id": "cycle_exclusion",
+      "lean_fragment": "    ¬ Nonempty (G ≃g SimpleGraph.cycleGraph n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Index the non-backtracking transition matrix $T$ by the oriented edges of $G$, taking both orientations of each edge.",
+      "id": "oriented_edges",
+      "lean_fragment": "abbrev MulasZhangZucal.Arc {n : ℕ} (G : SimpleGraph (Fin n)) :=\n  {p : Fin n × Fin n // G.Adj p.1 p.2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $a=(u,v)$ and $b=(x,y)$, set\n$$\nT_{a,b}=\\begin{cases}\n1/(\\deg_G(v)-1) & \\text{if }v=x\\text{ and }y\\ne u,\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "transition_entries",
+      "lean_fragment": "noncomputable def MulasZhangZucal.nbTransition {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] : Matrix (MulasZhangZucal.Arc G) (MulasZhangZucal.Arc G) ℝ :=\n  fun a b =>\n    if a.1.2 = b.1.1 ∧ b.1.2 ≠ a.1.1 then\n      1 / ((G.degree a.1.2 : ℝ) - 1)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The non-backtracking Laplacian is $L=I-T$. Its spectral gap from $1$ is\n$$\n\\varepsilon(G)=\\min_{\\lambda\\in\\sigma_{\\mathbb C}(L)}|1-\\lambda|\n=\\min_{\\mu\\in\\sigma_{\\mathbb C}(T)}|\\mu|.\n$$",
+      "id": "complex_spectral_gap",
+      "lean_fragment": "noncomputable def MulasZhangZucal.nbGap {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] : ℝ :=\n  sInf {r : ℝ | ∃ μ ∈ spectrum ℂ ((MulasZhangZucal.nbTransition G).map (algebraMap ℝ ℂ)),\n    r = ‖μ‖}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every graph satisfying the assumptions obey\n$$\n\\varepsilon(G)\\le \\frac{1}{\\delta-1}\\,?\n$$",
+      "id": "universal_upper_bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    0 < n → 2 ≤ G.minDegree →\n    ¬ Nonempty (G ≃g SimpleGraph.cycleGraph n) →\n    MulasZhangZucal.nbGap G ≤ 1 / ((G.minDegree : ℝ) - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bbea9bbfc807ddc834e4203ab2c18ed8b124aa14",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the full bound via the least modulus in the complex transition spectrum. It quantifies over finite nonempty simple graphs of minimum degree at least two and excludes a graph isomorphic to a single cycle of the same order.",
+      "credit": "Raffaella Mulas, Dong Zhang, and Giulio Zucal posed Conjecture 5.3. They proved related bounds and credited Jürgen Jost, Raffaella Mulas, and Leo Torres for the regular case and certain graphs with a qualifying cycle. A fixed Trureturing theorem supplies a subsequent proof of the full conjecture.",
+      "motivation": "The conjecture seeks an upper bound on the distance from one to the complex spectrum of the non-backtracking Laplacian using only the minimum degree of the underlying graph.",
+      "statement": "Index the non-backtracking transition matrix $T$ by the oriented edges of $G$, taking both orientations of each edge. For $a=(u,v)$ and $b=(x,y)$, set\n$$\nT_{a,b}=\\begin{cases}\n1/(\\deg_G(v)-1) & \\text{if }v=x\\text{ and }y\\ne u,\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$\nThe non-backtracking Laplacian is $L=I-T$. Its spectral gap from $1$ is\n$$\n\\varepsilon(G)=\\min_{\\lambda\\in\\sigma_{\\mathbb C}(L)}|1-\\lambda|\n=\\min_{\\mu\\in\\sigma_{\\mathbb C}(T)}|\\mu|.\n$$\nDoes every graph satisfying the assumptions obey\n$$\n\\varepsilon(G)\\le \\frac{1}{\\delta-1}\\,?\n$$",
+      "title": "Mulas–Zhang–Zucal Conjecture 5.3 on the non-backtracking Laplacian gap"
+    },
+    "zh": {
+      "contribution": "Lean 用非回溯转移矩阵复谱中的最小模长表述完整上界。目标涵盖最小度至少为二的有限非空简单图，并排除与同阶单个圈同构的图。",
+      "credit": "Raffaella Mulas、Dong Zhang 和 Giulio Zucal 提出了猜想 5.3。他们证明了相关的谱隙界，并引用 Jürgen Jost、Raffaella Mulas 和 Leo Torres 的成果说明正则图及含有指定类型的圈的图已知成立。固定版本的 Trureturing 定理提供了完整猜想的后续证明。",
+      "motivation": "该猜想寻求一个仅由原图最小度决定的上界，用以控制非回溯拉普拉斯矩阵的复谱到数值一的距离。",
+      "statement": "用 $G$ 的有向边给非回溯转移矩阵 $T$ 编号，每条边的两个方向都纳入。对 $a=(u,v)$ 和 $b=(x,y)$，令\n$$\nT_{a,b}=\\begin{cases}\n1/(\\deg_G(v)-1) & \\text{若 }v=x\\text{ 且 }y\\ne u,\\\\\n0 & \\text{其他情形}.\n\\end{cases}\n$$\n非回溯拉普拉斯矩阵为 $L=I-T$。它到 $1$ 的谱隙为\n$$\n\\varepsilon(G)=\\min_{\\lambda\\in\\sigma_{\\mathbb C}(L)}|1-\\lambda|\n=\\min_{\\mu\\in\\sigma_{\\mathbb C}(T)}|\\mu|.\n$$\n每个满足假设的图是否都有\n$$\n\\varepsilon(G)\\le \\frac{1}{\\delta-1}\\,?\n$$",
+      "title": "Mulas–Zhang–Zucal 猜想 5.3：非回溯拉普拉斯谱隙的最小度上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215300-12FA-MulasZhangZucalConjecture53NonBacktrackingGap",
+  "review_scope": {
+    "boundary_cases": "The target admits minimum degree exactly two and disconnected graphs meeting the stated conditions. The nonempty vertex set and degree bound provide arcs and make the transition and minimum-degree denominators positive.",
+    "correspondence": {
+      "conclusion": "The distance from one to the complex Laplacian spectrum is at most the reciprocal of the minimum degree minus one.",
+      "correspondence": "Subtracting the transition matrix from the identity sends each transition eigenvalue to one minus that eigenvalue. The Lean infimum of the resulting finite nonempty set of transition eigenvalue moduli equals the minimum in both statement texts.",
+      "definitions": "The row and column indices are ordered adjacent vertex pairs. An allowed continuation starts at the head of the row arc, avoids its reverse, and has weight equal to the reciprocal of the head degree minus one. The Laplacian is the identity minus the transition matrix.",
+      "hypotheses": "The proposition applies to every finite nonempty simple graph of minimum degree at least two that is not isomorphic to the cycle graph of the same order.",
+      "reviewer": "site-review-TYnE6bnmVoBgbCrw9pwNL3leoxbZ6-1IKynJNS7I5Jc",
+      "scope": "The target covers the entire original minimum-degree conjecture. It retains the same-order cycle exclusion and the non-strict upper inequality.",
+      "source_statement": "The original question is Conjecture 5.3 on printed page 16 of the May 2023 version of There is no going back. The graph and transition conventions are on pages 2 and 3, and Section 5 defines the gap on page 14."
+    },
+    "dependencies": "The target uses Mathlib for finite simple graphs, graph isomorphism, cycle graphs, complex matrix spectra, norms and real infima. The candidate proof separately imports the fixed Trureturing declaration.",
+    "domains": "The graph ranges over simple graphs on a finite labelled vertex set, sufficient up to relabelling. The transition matrix has real entries and the spectrum is taken over the complex numbers.",
+    "nonvacuity": "The complete graph on four vertices meets the hypotheses with minimum degree three. Deleting one edge gives a noncycle example of minimum degree two.",
+    "preparer": "site-publication-bbea9bbfc807ddc834e4203ab2c18ed8b124aa14",
+    "reviewer": "site-review-TYnE6bnmVoBgbCrw9pwNL3leoxbZ6-1IKynJNS7I5Jc",
+    "source_sha256": "a43ac6dbbe1dc279f704cbe212c306437fd28c68d0ab05719a54bd90788a7265",
+    "target_digest": "31095017b7893abafe5a223b00bb340dd38fe68aef952ada2db34c219fe75809"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Raffaella Mulas",
+      "Dong Zhang",
+      "Giulio Zucal"
+    ],
+    "locator": "arXiv:2303.00373v2, §5, Conjecture 5.3, p. 16. The definition of the gap and the minimum-degree hypothesis are on p. 14.",
+    "path": "README.md",
+    "prior_credit": "The authors prove the bounds in Theorem 5.1 and Corollary 5.2 and cite Jost, Mulas, and Torres [17] for the regular case and certain graphs containing a cycle to which [17, Theorem 5.6] applies. They pose the general minimum-degree bound as Conjecture 5.3.\n\n作者证明了定理 5.1 和推论 5.2 的界，并引用 Jost、Mulas 与 Torres 的文献 [17] 说明正则图和含有满足该文定理 5.6 的圈的图已知成立。猜想 5.3 提出了一般的最小度上界。",
+    "revision": "bbea9bbfc807ddc834e4203ab2c18ed8b124aa14",
+    "sha256": "a43ac6dbbe1dc279f704cbe212c306437fd28c68d0ab05719a54bd90788a7265"
+  },
+  "source_digest": "a43ac6dbbe1dc279f704cbe212c306437fd28c68d0ab05719a54bd90788a7265",
+  "sources": {
+    "README.md": {
+      "sha256": "a43ac6dbbe1dc279f704cbe212c306437fd28c68d0ab05719a54bd90788a7265"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/- Arc, nbTransition and nbGap follow the fixed TrureTuring formalization of\n   Mulas–Zhang–Zucal, arXiv:2303.00373v2, §5, Conjecture 5.3. -/\n\n/-- Both orientations of every edge of the finite simple graph. -/\nabbrev MulasZhangZucal.Arc {n : ℕ} (G : SimpleGraph (Fin n)) :=\n  {p : Fin n × Fin n // G.Adj p.1 p.2}\n\nprivate instance {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] :\n    Fintype (MulasZhangZucal.Arc G) :=\n  inferInstanceAs (Fintype {p : Fin n × Fin n // G.Adj p.1 p.2})\n\nprivate instance {n : ℕ} (G : SimpleGraph (Fin n)) :\n    DecidableEq (MulasZhangZucal.Arc G) :=\n  inferInstanceAs (DecidableEq {p : Fin n × Fin n // G.Adj p.1 p.2})\n\n/-- The row transition matrix on oriented edges. -/\nnoncomputable def MulasZhangZucal.nbTransition {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] : Matrix (MulasZhangZucal.Arc G) (MulasZhangZucal.Arc G) ℝ :=\n  fun a b =>\n    if a.1.2 = b.1.1 ∧ b.1.2 ≠ a.1.1 then\n      1 / ((G.degree a.1.2 : ℝ) - 1)\n    else 0\n\n/-- The least modulus in the complex transition spectrum, expressed as an infimum. -/\nnoncomputable def MulasZhangZucal.nbGap {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] : ℝ :=\n  sInf {r : ℝ | ∃ μ ∈ spectrum ℂ ((MulasZhangZucal.nbTransition G).map (algebraMap ℝ ℂ)),\n    r = ‖μ‖}\n\n/-- The minimum-degree bound in Conjecture 5.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    0 < n → 2 ≤ G.minDegree →\n    ¬ Nonempty (G ≃g SimpleGraph.cycleGraph n) →\n    MulasZhangZucal.nbGap G ≤ 1 / ((G.minDegree : ℝ) - 1)\n",
+    "state": "preparing",
+    "target_digest": "31095017b7893abafe5a223b00bb340dd38fe68aef952ada2db34c219fe75809"
+  },
+  "target_id": "proposition"
+}

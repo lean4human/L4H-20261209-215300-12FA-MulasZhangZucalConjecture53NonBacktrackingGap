@@ -24,6 +24,30 @@
           "value": "该猜想仅用原图的最小度控制一到非回溯拉普拉斯矩阵复谱的距离。论文指出，正则图可取等号。"
         }
       },
+      "review": {
+        "boundary_cases": "The target admits minimum degree exactly two and disconnected graphs meeting the stated conditions. The nonempty vertex set and degree bound provide arcs and make the transition and minimum-degree denominators positive.",
+        "correspondence": {
+          "conclusion": "The distance from one to the complex Laplacian spectrum is at most the reciprocal of the minimum degree minus one.",
+          "correspondence": "Subtracting the transition matrix from the identity sends each transition eigenvalue to one minus that eigenvalue. The Lean infimum of the resulting finite nonempty set of transition eigenvalue moduli equals the minimum in both statement texts.",
+          "definitions": "The row and column indices are ordered adjacent vertex pairs. An allowed continuation starts at the head of the row arc, avoids its reverse, and has weight equal to the reciprocal of the head degree minus one. The Laplacian is the identity minus the transition matrix.",
+          "hypotheses": "The proposition applies to every finite nonempty simple graph of minimum degree at least two that is not isomorphic to the cycle graph of the same order.",
+          "reviewer": "site-review-TYnE6bnmVoBgbCrw9pwNL3leoxbZ6-1IKynJNS7I5Jc",
+          "scope": "The target covers the entire original minimum-degree conjecture. It retains the same-order cycle exclusion and the non-strict upper inequality.",
+          "source_statement": "The original question is Conjecture 5.3 on printed page 16 of the May 2023 version of There is no going back. The graph and transition conventions are on pages 2 and 3, and Section 5 defines the gap on page 14."
+        },
+        "dependencies": "The target uses Mathlib for finite simple graphs, graph isomorphism, cycle graphs, complex matrix spectra, norms and real infima. The candidate proof separately imports the fixed Trureturing declaration.",
+        "domains": "The graph ranges over simple graphs on a finite labelled vertex set, sufficient up to relabelling. The transition matrix has real entries and the spectrum is taken over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "4ed001386f17a7689a43741abd5c24e5b4e128d0a949bce956ccf00d3da9413f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a3d048c025e53c9dff45f45fe4eda5ca3ebd98b73df69e6dd097464ae1310ff5"
+        },
+        "nonvacuity": "The complete graph on four vertices meets the hypotheses with minimum degree three. Deleting one edge gives a noncycle example of minimum degree two.",
+        "preparer": "site-publication-bbea9bbfc807ddc834e4203ab2c18ed8b124aa14",
+        "reviewer": "site-review-TYnE6bnmVoBgbCrw9pwNL3leoxbZ6-1IKynJNS7I5Jc",
+        "source_sha256": "a43ac6dbbe1dc279f704cbe212c306437fd28c68d0ab05719a54bd90788a7265",
+        "target_digest": "31095017b7893abafe5a223b00bb340dd38fe68aef952ada2db34c219fe75809"
+      },
       "source": {
         "authors": [
           "Raffaella Mulas",
@@ -36,7 +60,7 @@
         "revision": "bbea9bbfc807ddc834e4203ab2c18ed8b124aa14",
         "sha256": "a43ac6dbbe1dc279f704cbe212c306437fd28c68d0ab05719a54bd90788a7265"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "31095017b7893abafe5a223b00bb340dd38fe68aef952ada2db34c219fe75809"
     }
   }
