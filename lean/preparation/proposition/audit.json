@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero order and vertices of degree zero or one are excluded. The target permits the boundary minimum degree of two.",
+      "clause": "finite_simple_graph_minimum_degree",
+      "conclusion": "The two implications put the size and minimum-degree conditions on the domain of the universal spectral bound.",
+      "definitions": "SimpleGraph encodes an undirected loopless adjacency relation with no multiple edges. Its minimum degree is computed from the finite degrees of the original graph.",
+      "dependencies": "Fin and SimpleGraph from Mathlib provide the finite graph domain and its natural-number minimum degree.",
+      "hypotheses": "The order must be positive and the minimum degree at least two. Decidable adjacency is typeclass data available for a finite graph and adds no mathematical restriction.",
+      "nonvacuity": "The complete graph on four vertices with one edge deleted has minimum degree two and satisfies all the graph hypotheses.",
+      "quantifiers": "The proposition quantifies over every natural order and every simple graph on the corresponding finite labelled vertex type. Any finite graph can be relabelled on that type.",
+      "scope_and_credit": "The graph conventions appear on printed page 2. Section 5 applies the minimum-degree assumption on page 14 before the authors pose Conjecture 5.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A relabelled single cycle is excluded. A disjoint union of cycles can satisfy the literal condition because that entire graph is not a single cycle.",
+      "clause": "cycle_exclusion",
+      "conclusion": "The isomorphism condition is an antecedent of the upper bound and retains every graph that passes the original cycle test.",
+      "definitions": "A graph isomorphism preserves adjacency under a bijection of vertices. The absence of any such isomorphism to the same-order cycle states the required exclusion.",
+      "dependencies": "Mathlib supplies graph isomorphisms and the cycle on the given finite vertex type. Lean uses nonemptiness to express existence of an isomorphism.",
+      "hypotheses": "The same nonempty finite graph and degree bound apply. Conjecture 5.3 places the cycle exclusion on the entire input graph.",
+      "nonvacuity": "The complete graph on four vertices satisfies the exclusion since every vertex has degree three and the four-cycle has degree two.",
+      "quantifiers": "The exclusion applies to each input graph of its own order across the full universal quantification.",
+      "scope_and_credit": "The exclusion comes from the first line of the conjecture on printed page 16. The connectedness convention introduced in Section 7 is local to that later section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct orientations remain distinct ordered pairs. The arcs are defined within every component of a disconnected graph.",
+      "clause": "oriented_edges",
+      "conclusion": "Rows and columns of the transition matrix use the same full arc type defined in the frozen Lean file.",
+      "definitions": "The arc subtype contains an ordered pair and its adjacency proof. Symmetric adjacency provides the two orientations of each undirected edge.",
+      "dependencies": "The finite subtype and decidable equality instances enable the matrix and spectrum construction on the arc type.",
+      "hypotheses": "Loopless adjacency gives distinct endpoints. The degree bound and positive graph order ensure that at least one adjacent pair exists.",
+      "nonvacuity": "For any edge in the four-vertex complete graph, the two opposite directions give two separate matrix indices.",
+      "quantifiers": "Each graph gives an index for every ordered pair of vertices satisfying adjacency, independently of the ordering chosen for listing those indices.",
+      "scope_and_credit": "The use of both orientations comes from the original authors’ orientation convention immediately before Definition 1.1 on printed page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-two case gives one allowed successor with weight one. The reverse arc has weight zero even when the two arcs meet at the same vertex.",
+      "clause": "transition_entries",
+      "conclusion": "The eligible entry is the reciprocal of the row head degree minus one. For a noncontinuation or an immediate return the entry is zero.",
+      "definitions": "The row arc has tail u and head v. The column arc has tail x and head y. The entry is positive exactly when v equals x and y differs from u.",
+      "dependencies": "Mathlib supplies real matrices and graph degrees. The Lean coercion to the reals occurs before the subtraction and reciprocal.",
+      "hypotheses": "The row head has degree at least two, which gives a positive real denominator after subtracting one.",
+      "nonvacuity": "In the four-vertex complete graph each row has two eligible successors, each of weight one half.",
+      "quantifiers": "The matrix rule applies to every row arc and every column arc, with each row arc supplying its own head degree.",
+      "scope_and_credit": "The piecewise weights are those of Definition 1.1 on printed page 2 and the Laplacian remark on printed page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A complex eigenvalue contributes its modulus. Restricting the spectrum to real values or deleting any spectral value would change the definition.",
+      "clause": "complex_spectral_gap",
+      "conclusion": "On this finite nonempty real set the infimum is the least norm, yielding exactly the spectral gap from one in the frozen manuscript.",
+      "definitions": "For the identity minus the transition matrix, a Laplacian eigenvalue is one minus the corresponding transition eigenvalue. Thus its distance from one equals that transition value’s modulus.",
+      "dependencies": "The frozen code uses Mathlib matrix mapping, the complex spectrum and norm, and the real infimum. The Laplacian relation identifies the equivalent source expression.",
+      "hypotheses": "The finite graph has an arc because the order is positive and the minimum degree is at least two. The complexified square matrix therefore has finite nonempty spectrum.",
+      "nonvacuity": "The transition matrix has row sums one and the all-ones vector on the nonempty arc set gives a complex eigenvalue of one.",
+      "quantifiers": "The gap uses all complex spectral values of the transition matrix after entrywise complexification. Multiplicities do not affect the minimum modulus.",
+      "scope_and_credit": "Printed page 14 gives the two equal expressions for the gap. The Lean target uses the transition expression directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At minimum degree two the right side equals one. Regular noncycle graphs may attain equality under the original authors’ cited special case.",
+      "clause": "universal_upper_bound",
+      "conclusion": "The comparison is a non-strict upper bound by the reciprocal of the minimum degree minus one, allowing equality as stated in the paper.",
+      "definitions": "The left side is the least complex transition spectral modulus. The degree on the right is the minimum degree of the underlying undirected graph.",
+      "dependencies": "The target’s inequality depends on the locally defined gap and Mathlib arithmetic. The pinned proof applies to that same proposition.",
+      "hypotheses": "The lower bound of two on minimum degree makes the real quantity obtained after subtracting one strictly positive.",
+      "nonvacuity": "The four-vertex complete graph is an eligible regular graph of minimum degree three, for which the bound is one half.",
+      "quantifiers": "The conclusion is universally required for every order and graph that satisfies the preceding order, degree and cycle conditions.",
+      "scope_and_credit": "Mulas, Zhang, and Zucal pose the full bound in Conjecture 5.3 on printed page 16. The fixed Trureturing result is credited separately as the subsequent proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a3d048c025e53c9dff45f45fe4eda5ca3ebd98b73df69e6dd097464ae1310ff5",
+  "repository": "lean4human/L4H-20261209-215300-12FA-MulasZhangZucalConjecture53NonBacktrackingGap",
+  "reviewer_operation": "site-review-TYnE6bnmVoBgbCrw9pwNL3leoxbZ6-1IKynJNS7I5Jc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original manuscript anchors cover the finite simple graph and its minimum degree, the same-order cycle exclusion, the two directed edge orientations, the head-based transition weights, the complex spectral distance, and the non-strict reciprocal upper bound. Each component is present in the frozen Lean target, with the gap expressed through an equivalent complex transition spectrum. The whole proposition is the conjecture posed by Mulas, Zhang, and Zucal in Section 5, and the documented later proof addresses that entire proposition.",
+  "source_digest": "a43ac6dbbe1dc279f704cbe212c306437fd28c68d0ab05719a54bd90788a7265",
+  "target_id": "proposition"
+}
